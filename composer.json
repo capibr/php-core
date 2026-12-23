@@ -7,20 +7,36 @@
         "capibr",
         "brasil",
         "brazil",
+        "validação",
         "validation",
-        "documents"
+        "documentos",
+        "documents",
+        "documentos brasileiros",
+        "brazilian documents",
+        "dígito verificador",
+        "check digit",
+        "php"
     ],
-    "homepage": "https://github.com/capibr/br/tree/main/packages/php/core",
+    "homepage": "https://capibr.github.io",
     "authors": [
         {
             "name": "Felipe Sauer",
-            "homepage": "https://github.com/felipesauer"
+            "homepage": "https://github.com/felipesauer",
+            "role": "Developer"
         }
     ],
     "support": {
         "issues": "https://github.com/capibr/br/issues",
-        "source": "https://github.com/capibr/br/tree/main/packages/php/core"
+        "source": "https://github.com/capibr/br/tree/main/packages/php/core",
+        "docs": "https://capibr.github.io",
+        "security": "https://github.com/capibr/br/security/policy"
     },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/felipesauer"
+        }
+    ],
     "require": {
         "php": "^8.3"
     },

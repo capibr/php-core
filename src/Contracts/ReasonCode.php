@@ -12,11 +12,16 @@ namespace Capibr\Core\Contracts;
  * itself. The string values are identical in the TypeScript package and are
  * asserted by the cross-language parity suite (spec/ at the repository root).
  *
- * Reasons follow a deterministic precedence when more than one could apply:
- * {@see self::InvalidFormat}, then {@see self::WrongLength}, then
- * {@see self::BadCheckDigit}, then semantic ({@see self::UnknownUf}), then lists
- * ({@see self::KnownInvalid}, {@see self::Denied}). Validators report the first
- * that applies in that order.
+ * The cases are listed in the order of spec/schema/reasons.json. When more than one
+ * could apply, the result is deterministic and identical in both languages:
+ *
+ * 1. The caller's lists come first: an allow-listed value is valid and a deny-listed
+ *    one is {@see self::Denied}, whatever the checks below would say. (In TypeScript a
+ *    non-string input is {@see self::InvalidFormat} before the lists; PHP's string type
+ *    rules that input out.)
+ * 2. Then each validator runs its own checks and reports the first that fails. A
+ *    document may order them as its rule needs (CPF checks {@see self::KnownInvalid}
+ *    before the check digits, which every all-same-digit CPF happens to satisfy).
  *
  * @api
  */
