@@ -7,15 +7,15 @@ namespace Capibr\Core\Contracts;
 use Capibr\Core\Exceptions\ValidationException;
 
 /**
- * Base for document validators.
+ * Base dos validadores de documentos.
  *
- * Subclasses implement {@see doValidate()} with document-specific logic,
- * returning `null` when valid or the {@see ReasonCode} that applies otherwise.
- * This class owns the allow/deny-list checks, metadata assembly and the
- * validate / isValid / validateOrFail flow.
+ * As subclasses implementam {@see doValidate()} com a regra do documento,
+ * devolvendo `null` quando o valor é válido ou o {@see ReasonCode} que se aplica.
+ * Esta classe cuida das listas de permissão e de bloqueio, da montagem dos
+ * metadados e do fluxo de validate / isValid / validateOrFail.
  *
- * Extend this class to create new document validators (each Capibr document
- * package does).
+ * Estenda esta classe para criar um novo validador (cada pacote de documento
+ * da Capibr faz isso).
  *
  * @api
  *
@@ -36,23 +36,23 @@ abstract class AbstractValidatableDocument implements ValidatableDocument
         $this->raw = $value;
     }
 
-    /** Returns the raw input as originally provided. */
+    /** Devolve a entrada bruta, como foi recebida. */
     public function raw(): string
     {
         return $this->raw;
     }
 
-    /** Returns the canonical, unformatted value (all mask characters removed). */
+    /** Devolve o valor canônico, sem formatação (sem nenhum caractere de máscara). */
     public function strip(): string
     {
         return $this->sanitize($this->raw);
     }
 
     /**
-     * Returns the value with its canonical mask applied (best-effort).
+     * Devolve o valor com a máscara canônica aplicada (melhor esforço).
      *
-     * Presentation helper, does not validate. Delegates to {@see mask()}, which
-     * returns the stripped value unchanged when it does not fit the mask.
+     * Auxiliar de apresentação, não valida. Delega a {@see mask()}, que devolve
+     * o valor limpo sem alteração quando ele não cabe na máscara.
      */
     public function format(): string
     {
@@ -83,9 +83,9 @@ abstract class AbstractValidatableDocument implements ValidatableDocument
     {
         $normalized = $this->sanitize($this->raw);
 
-        // Allow list wins over everything, including the checksum. The value was
-        // force-accepted by the caller, not proven to be a well-formed document,
-        // so no metadata is extracted (extractMeta() assumes a validated shape).
+        // A lista de permissão vence tudo, inclusive o dígito verificador. O valor foi
+        // aceito à força por quem chama, não provado como documento bem formado, então
+        // nenhum metadado é extraído (extractMeta() supõe um formato já validado).
         if ($this->isAllowed($this->raw)) {
             return ValidationResult::valid($normalized, null);
         }
@@ -100,7 +100,7 @@ abstract class AbstractValidatableDocument implements ValidatableDocument
             return ValidationResult::invalid($reason, $normalized);
         }
 
-        // Reaching here means doValidate() passed, so $normalized has a valid shape.
+        // Chegar aqui significa que doValidate() passou, então $normalized tem formato válido.
         return ValidationResult::valid($normalized, $this->extractMeta($normalized));
     }
 
@@ -121,24 +121,24 @@ abstract class AbstractValidatableDocument implements ValidatableDocument
     }
 
     /**
-     * Document-specific validation.
+     * Validação própria do documento.
      *
-     * @return ReasonCode|null Null when valid, otherwise the reason that applies
-     *                         (respecting the {@see ReasonCode} precedence order).
+     * @return ReasonCode|null Null quando válido; senão, o motivo que se aplica
+     *                         (respeitando a ordem de precedência de {@see ReasonCode}).
      */
     abstract protected function doValidate(): ?ReasonCode;
 
     /**
-     * Short identifier of the document type, used in exceptions
-     * (e.g., "cpf", "cnpj"). Must match the JS counterpart.
+     * Identificador curto do tipo de documento, usado nas exceções
+     * (por exemplo, "cpf", "cnpj"). Deve ser igual ao do pacote TypeScript.
      */
     abstract protected function documentName(): string;
 
     /**
-     * Extracts metadata from a valid, normalized value.
+     * Extrai metadados de um valor válido e normalizado.
      *
-     * Default: no metadata. Validators that can derive information from the
-     * number itself (UF, brand, key type and others) override this.
+     * Padrão: nenhum metadado. Os validadores que tiram informação do próprio
+     * número (UF, bandeira, tipo de chave e outros) sobrescrevem este método.
      */
     protected function extractMeta(string $normalized): ?DocumentMeta
     {
@@ -146,10 +146,10 @@ abstract class AbstractValidatableDocument implements ValidatableDocument
     }
 
     /**
-     * Normalizes a value for comparison and validation.
+     * Normaliza um valor para comparação e validação.
      *
-     * Default: strips every non-digit character. Validators whose format keeps
-     * letters (e.g., alphanumeric CNPJ, Mercosul plate) override this.
+     * Padrão: remove todo caractere que não é dígito. Os validadores cujo formato
+     * mantém letras (por exemplo, CNPJ alfanumérico, placa Mercosul) sobrescrevem este método.
      */
     protected function sanitize(string $value): string
     {
@@ -157,24 +157,24 @@ abstract class AbstractValidatableDocument implements ValidatableDocument
     }
 
     /**
-     * Applies the document's canonical mask to an already-stripped value.
+     * Aplica a máscara canônica do documento a um valor já limpo.
      *
-     * Default: no mask (documents without a canonical display format). Validators
-     * with a mask (CPF, CNPJ, CEP and others) override this and must return the input
-     * unchanged when it does not fit the mask (best-effort).
+     * Padrão: sem máscara (documentos sem formato canônico de exibição). Os validadores
+     * com máscara (CPF, CNPJ, CEP e outros) sobrescrevem este método e devem devolver a
+     * entrada sem alteração quando ela não cabe na máscara (melhor esforço).
      */
     protected function mask(string $stripped): string
     {
         return $stripped;
     }
 
-    /** Deny-list comparison is format-agnostic: both sides are sanitized first. */
+    /** A comparação com a lista de bloqueio ignora o formato: os dois lados são limpos antes. */
     protected function isDenied(string $value): bool
     {
         return in_array($this->sanitize($value), array_map($this->sanitize(...), $this->denyList), true);
     }
 
-    /** Allow-list comparison is format-agnostic: both sides are sanitized first. */
+    /** A comparação com a lista de permissão ignora o formato: os dois lados são limpos antes. */
     protected function isAllowed(string $value): bool
     {
         return in_array($this->sanitize($value), array_map($this->sanitize(...), $this->allowList), true);

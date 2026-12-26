@@ -5,33 +5,33 @@ declare(strict_types=1);
 namespace Capibr\Core\Contracts;
 
 /**
- * Metadata extracted from a valid document, offline, from the number itself.
+ * Metadados extraídos de um documento válido, offline, do próprio número.
  *
- * Every field is nullable and only populated by validators for which it is
- * meaningful (e.g. {@see self::$uf} for CPF, {@see self::$type} for CNS).
- * A validator that has nothing to extract returns `null` instead of an
- * all-null instance (see {@see ValidationResult::$meta}).
+ * Todo campo aceita null e só é preenchido pelos validadores em que faz
+ * sentido (por exemplo, {@see self::$uf} no CPF, {@see self::$type} no CNS).
+ * Um validador sem nada a extrair devolve `null` em vez de uma instância com
+ * todos os campos nulos (veja {@see ValidationResult::$meta}).
  *
- * The field set mirrors the TypeScript `DocumentMeta` shape for parity.
+ * O conjunto de campos espelha o formato `DocumentMeta` do TypeScript, para paridade.
  *
  * @api
  */
 final readonly class DocumentMeta
 {
     public function __construct(
-        /** Federative unit (state), e.g. 'SP' (CPF fiscal region, IE). */
+        /** Unidade federativa, por exemplo 'SP' (região fiscal do CPF, IE). */
         public ?string $uf = null,
-        /** Document subtype, e.g. CNS 'definitive' or 'provisional'. */
+        /** Subtipo do documento, por exemplo 'definitive' ou 'provisional' no CNS. */
         public ?string $type = null,
-        /** Card brand inferred from the BIN (best-effort), e.g. 'visa'. */
+        /** Bandeira do cartão deduzida do BIN (melhor esforço), por exemplo 'visa'. */
         public ?string $brand = null,
-        /** PIX key type, e.g. 'cpf', 'cnpj', 'email', 'phone', 'evp'. */
+        /** Tipo da chave PIX, por exemplo 'cpf', 'cnpj', 'email', 'phone', 'evp'. */
         public ?string $keyType = null,
-        /** CNPJ: whether it is a headquarters (matriz) rather than a branch. */
-        public ?bool $isMatriz = null,
-        /** CNPJ: whether the number uses the alphanumeric format. */
+        /** CNPJ: se é a matriz, e não uma filial. */
+        public ?bool $isHeadOffice = null,
+        /** CNPJ: se o número usa o formato alfanumérico. */
         public ?bool $isAlphanumeric = null,
-        /** Plate layout, e.g. 'mercosul' or 'old'. */
+        /** Layout da placa, por exemplo 'mercosul' ou 'old'. */
         public ?string $pattern = null,
     ) {
     }

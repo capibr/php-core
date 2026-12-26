@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace Capibr\Core\Contracts;
 
 /**
- * Rich outcome of a validation.
+ * Resultado completo de uma validação.
  *
- * Returned by {@see ValidatableDocument::validate()}. On success, {@see $valid}
- * is true, {@see $reason} is null, and {@see $meta} may carry extracted
- * metadata. On failure, {@see $valid} is false and {@see $reason} holds the
- * machine-readable cause. {@see $normalized} always reflects the sanitized
- * canonical form of the input, valid or not.
+ * Devolvido por {@see ValidatableDocument::validate()}. No sucesso, {@see $valid}
+ * é true, {@see $reason} é null e {@see $meta} pode trazer metadados extraídos.
+ * Na falha, {@see $valid} é false e {@see $reason} guarda a causa legível por
+ * máquina. {@see $normalized} sempre traz a forma canônica limpa da entrada,
+ * válida ou não.
  *
- * Mirrors the TypeScript `ValidationResult` object for parity.
+ * Espelha o objeto `ValidationResult` do TypeScript, para paridade.
  *
  * @api
  */
@@ -27,13 +27,13 @@ final readonly class ValidationResult
     ) {
     }
 
-    /** Convenience constructor for a valid result. */
+    /** Construtor de conveniência para um resultado válido. */
     public static function valid(string $normalized, ?DocumentMeta $meta = null): self
     {
         return new self(true, null, $normalized, $meta);
     }
 
-    /** Convenience constructor for an invalid result. */
+    /** Construtor de conveniência para um resultado inválido. */
     public static function invalid(ReasonCode $reason, string $normalized): self
     {
         return new self(false, $reason, $normalized, null);

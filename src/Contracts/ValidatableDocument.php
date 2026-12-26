@@ -7,39 +7,39 @@ namespace Capibr\Core\Contracts;
 use Capibr\Core\Exceptions\ValidationException;
 
 /**
- * Contract for document validators.
+ * Contrato dos validadores de documentos.
  *
- * Defines the public API that all document validators must implement:
- * rich validation, a boolean shortcut, throwing validation, format-agnostic
- * allow/deny lists, and access to the raw input.
+ * Define a API pública que todo validador de documento implementa: validação
+ * completa, atalho booleano, validação que lança exceção, listas de permissão e
+ * de bloqueio que ignoram o formato e acesso à entrada bruta.
  *
  * @api
  *
- * @see AbstractValidatableDocument Default implementation base.
+ * @see AbstractValidatableDocument Base com a implementação padrão.
  */
 interface ValidatableDocument
 {
     /**
-     * Validates the current value and returns a rich result.
+     * Valida o valor atual e devolve um resultado completo.
      *
-     * @return ValidationResult Outcome carrying validity, reason, normalized form and metadata.
+     * @return ValidationResult Resultado com validade, motivo, forma normalizada e metadados.
      */
     public function validate(): ValidationResult;
 
     /**
-     * Boolean shortcut for {@see validate()}: true when valid.
+     * Atalho booleano de {@see validate()}: true quando válido.
      */
     public function isValid(): bool;
 
     /**
-     * Validates or throws.
+     * Valida ou lança exceção.
      *
-     * @throws ValidationException When the value is invalid; carries the structured reason.
+     * @throws ValidationException Quando o valor é inválido; carrega o motivo estruturado.
      */
     public function validateOrFail(): void;
 
     /**
-     * Force-rejects the given values regardless of checksum (format-agnostic).
+     * Rejeita à força os valores informados, seja qual for o dígito verificador (ignora o formato).
      *
      * @param list<string> $values
      * @return static
@@ -47,7 +47,7 @@ interface ValidatableDocument
     public function denyList(array $values): static;
 
     /**
-     * Force-accepts the given values regardless of checksum (format-agnostic).
+     * Aceita à força os valores informados, seja qual for o dígito verificador (ignora o formato).
      *
      * @param list<string> $values
      * @return static
@@ -55,20 +55,20 @@ interface ValidatableDocument
     public function allowList(array $values): static;
 
     /**
-     * Returns the raw (as provided) input value.
+     * Devolve a entrada bruta (como foi recebida).
      */
     public function raw(): string;
 
     /**
-     * Returns the canonical, unformatted value (all mask characters removed).
+     * Devolve o valor canônico, sem formatação (sem nenhum caractere de máscara).
      */
     public function strip(): string;
 
     /**
-     * Returns the value with its canonical mask applied (best-effort).
+     * Devolve o valor com a máscara canônica aplicada (melhor esforço).
      *
-     * Presentation helper, does not validate. If the stripped value does not
-     * fit the document's mask, the stripped value is returned unchanged.
+     * Auxiliar de apresentação, não valida. Se o valor limpo não cabe na máscara
+     * do documento, ele é devolvido sem alteração.
      */
     public function format(): string;
 }

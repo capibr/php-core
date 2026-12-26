@@ -17,7 +17,7 @@
         "check digit",
         "php"
     ],
-    "homepage": "https://capibr.github.io",
+    "homepage": "https://capibr.github.io/bibliotecas/core",
     "authors": [
         {
             "name": "Felipe Sauer",
@@ -28,7 +28,7 @@
     "support": {
         "issues": "https://github.com/capibr/br/issues",
         "source": "https://github.com/capibr/br/tree/main/packages/php/core",
-        "docs": "https://capibr.github.io",
+        "docs": "https://capibr.github.io/bibliotecas/core",
         "security": "https://github.com/capibr/br/security/policy"
     },
     "funding": [

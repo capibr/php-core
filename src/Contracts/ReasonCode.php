@@ -5,43 +5,44 @@ declare(strict_types=1);
 namespace Capibr\Core\Contracts;
 
 /**
- * Machine-readable reason a validation failed.
+ * Motivo legível por máquina de uma validação que falhou.
  *
- * Stable, language-independent codes (snake_case string values) intended for
- * programmatic handling and as i18n message keys; never localize the code
- * itself. The string values are identical in the TypeScript package and are
- * asserted by the cross-language parity suite (spec/ at the repository root).
+ * Códigos estáveis e independentes de idioma (valores string em snake_case),
+ * feitos para tratamento no código e como chaves de mensagens de i18n; nunca
+ * traduza o código em si. Os valores são idênticos no pacote TypeScript e são
+ * conferidos pela suíte de paridade entre linguagens (spec/ na raiz do repositório).
  *
- * The cases are listed in the order of spec/schema/reasons.json. When more than one
- * could apply, the result is deterministic and identical in both languages:
+ * Os casos seguem a ordem de spec/schema/reasons.json. Quando mais de um poderia
+ * valer, o resultado é determinístico e igual em todas as linguagens:
  *
- * 1. The caller's lists come first: an allow-listed value is valid and a deny-listed
- *    one is {@see self::Denied}, whatever the checks below would say. (In TypeScript a
- *    non-string input is {@see self::InvalidFormat} before the lists; PHP's string type
- *    rules that input out.)
- * 2. Then each validator runs its own checks and reports the first that fails. A
- *    document may order them as its rule needs (CPF checks {@see self::KnownInvalid}
- *    before the check digits, which every all-same-digit CPF happens to satisfy).
+ * 1. As listas de quem chama vêm primeiro: um valor da lista de permissão é válido e
+ *    um da lista de bloqueio é {@see self::Denied}, diga o que disserem as verificações
+ *    abaixo. (No TypeScript, uma entrada que não é string é {@see self::InvalidFormat}
+ *    antes das listas; o tipo string do PHP descarta essa entrada.)
+ * 2. Depois, cada validador roda as próprias verificações e informa a primeira que
+ *    falha. Um documento pode ordená-las como sua regra pede (o CPF verifica
+ *    {@see self::KnownInvalid} antes dos dígitos verificadores, que todo CPF de
+ *    dígitos todos iguais acaba satisfazendo).
  *
  * @api
  */
 enum ReasonCode: string
 {
-    /** Characters or shape are wrong (non-digits, bad separators, wrong charset). */
+    /** Caracteres ou formato errados (não dígitos, separadores errados, conjunto de caracteres errado). */
     case InvalidFormat = 'invalid_format';
 
-    /** Right character class, wrong number of characters. */
+    /** Classe de caracteres certa, quantidade de caracteres errada. */
     case WrongLength = 'wrong_length';
 
-    /** Shape and length are fine, but the check digit(s) do not verify. */
+    /** Formato e tamanho certos, mas o(s) dígito(s) verificador(es) não confere(m). */
     case BadCheckDigit = 'bad_check_digit';
 
-    /** The referenced UF (state) is not a valid Brazilian federative unit. */
+    /** A UF referida não é uma unidade federativa brasileira válida. */
     case UnknownUf = 'unknown_uf';
 
-    /** A reserved sequence that is never issued (e.g., 111.111.111-11). */
+    /** Sequência reservada que nunca é emitida (por exemplo, 111.111.111-11). */
     case KnownInvalid = 'known_invalid';
 
-    /** The value matched a user-provided deny list. */
+    /** O valor está numa lista de bloqueio informada por quem chama. */
     case Denied = 'denied';
 }

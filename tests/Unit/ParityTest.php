@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Capibr\Core\Contracts\ReasonCode;
 
 /**
- * Walks up from $start to the nearest spec/$file, so the test works from any copy of the
- * package (Infection runs it from a temporary directory).
+ * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
+ * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
 function coreSpecPath(string $start, string $file): string
 {

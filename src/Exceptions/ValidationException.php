@@ -7,12 +7,12 @@ namespace Capibr\Core\Exceptions;
 use Capibr\Core\Contracts\ReasonCode;
 
 /**
- * Root exception for all validation errors. Catch this to handle any
- * failure coming out of a Capibr validator.
+ * Exceção raiz de todos os erros de validação. Capture esta para tratar
+ * qualquer falha vinda de um validador da Capibr.
  *
- * Carries structured context (the document type, the machine-readable
- * {@see ReasonCode} and the normalized input) so callers can branch
- * programmatically instead of parsing the message string.
+ * Carrega contexto estruturado (o tipo de documento, o {@see ReasonCode}
+ * legível por máquina e a entrada normalizada) para quem chama decidir no
+ * código em vez de interpretar o texto da mensagem.
  *
  * @api
  */

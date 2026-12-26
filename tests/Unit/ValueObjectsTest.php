@@ -27,7 +27,7 @@ describe(DocumentMeta::class, function () {
             'type' => null,
             'brand' => null,
             'keyType' => null,
-            'isMatriz' => null,
+            'isHeadOffice' => null,
             'isAlphanumeric' => null,
             'pattern' => null,
         ]);
@@ -39,7 +39,7 @@ describe(DocumentMeta::class, function () {
             type: 'definitive',
             brand: 'visa',
             keyType: 'email',
-            isMatriz: true,
+            isHeadOffice: true,
             isAlphanumeric: false,
             pattern: 'mercosul',
         );
@@ -49,7 +49,7 @@ describe(DocumentMeta::class, function () {
             'type' => 'definitive',
             'brand' => 'visa',
             'keyType' => 'email',
-            'isMatriz' => true,
+            'isHeadOffice' => true,
             'isAlphanumeric' => false,
             'pattern' => 'mercosul',
         ]);

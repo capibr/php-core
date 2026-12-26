@@ -9,11 +9,11 @@ use Capibr\Core\Contracts\ValidatableDocument;
 use Capibr\Core\Exceptions\ValidationException;
 
 /**
- * Builds an anonymous document whose domain result is fixed to $reason
- * (null = valid, otherwise the reason returned by doValidate()).
+ * Monta um documento anônimo cujo resultado de domínio é fixado em $reason
+ * (null = válido; senão, o motivo devolvido por doValidate()).
  *
- * `sanitize()` is overridden to the identity so deny/allow-list tests can
- * use plain non-numeric tokens ('x', 'foo') without them being stripped.
+ * `sanitize()` é sobrescrito pela identidade para que os testes das listas
+ * usem tokens simples não numéricos ('x', 'foo') sem que sejam removidos.
  */
 function makeDoc(string $raw, ?ReasonCode $reason): AbstractValidatableDocument
 {
@@ -75,7 +75,8 @@ describe(AbstractValidatableDocument::class, function () {
     });
 
     it('matches deny/allow list after sanitizing both sides (format-agnostic)', function () {
-        // Default sanitize strips non-digits, so masked input matches an unmasked list entry.
+        // O sanitize padrão remove o que não é dígito, então a entrada com máscara casa com um
+        // item sem máscara da lista.
         $Doc = new class ('529.982.247-25') extends AbstractValidatableDocument {
             protected function documentName(): string
             {
@@ -133,18 +134,18 @@ describe(AbstractValidatableDocument::class, function () {
     it('deny/allow lists are chainable and override previous values', function () {
         $Doc = makeDoc('foo', ReasonCode::BadCheckDigit);
 
-        // chain returns same instance
+        // o encadeamento devolve a mesma instância
         $same = $Doc->denyList(['a', 'b'])->allowList(['foo']);
         expect($same)->toBe($Doc);
 
-        // allow list set last: valid
+        // lista de permissão definida por último: válido
         expect($Doc->validate()->valid)->toBeTrue();
 
-        // override the allow list: foo is gone
+        // sobrescreve a lista de permissão: foo sai dela
         $Doc->allowList([]);
         expect($Doc->validate()->valid)->toBeFalse();
 
-        // a deny list with foo: invalid whatever the domain says
+        // uma lista de bloqueio com foo: inválido, diga o que disser o domínio
         $Doc->denyList(['foo']);
         expect($Doc->validate()->valid)->toBeFalse();
     });
@@ -155,7 +156,7 @@ describe(AbstractValidatableDocument::class, function () {
     });
 
     it('compares list entries strictly, so numeric strings never match loosely', function () {
-        // '1' == '01' and '1' == '1.0' under loose comparison; a list must not match them.
+        // '1' == '01' e '1' == '1.0' na comparação frouxa; uma lista não deve casar com eles.
         expect(makeDoc('1', ReasonCode::BadCheckDigit)->allowList(['01', '1.0'])->isValid())->toBeFalse()
             ->and(makeDoc('1', null)->denyList(['01', '1.0'])->isValid())->toBeTrue();
     });
